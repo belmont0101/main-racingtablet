@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racing Tablet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="tablet-container" class="tablet-container hidden">
+        <div class="tablet-frame">
+            <!-- Header -->
+            <div class="tablet-header">
+                <div class="header-left">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span>STREET RACING</span>
+                </div>
+                <div class="header-right">
+                    <button class="close-btn" onclick="closeTablet()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="tablet-nav">
+                <button class="nav-btn active" data-tab="races">
+                    <i class="fas fa-list"></i>
+                    <span>Races</span>
+                </button>
+                <button class="nav-btn" data-tab="create">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create</span>
+                </button>
+                <button class="nav-btn" data-tab="tracks">
+                    <i class="fas fa-map"></i>
+                    <span>Tracks</span>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="tablet-content">
+                <!-- Races Tab -->
+                <div class="tab-content active" id="races-tab">
+                    <div class="races-header">
+                        <h2>Active Races</h2>
+                        <button class="refresh-btn" onclick="refreshRaces()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="races-list" id="races-list">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No active races</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Tab -->
+                <div class="tab-content" id="create-tab">
+                    <h2>Create Race</h2>
+                    <div class="create-form">
+                        <div class="form-group">
+                            <label>Select Track</label>
+                            <select id="track-select" class="form-control">
+                                <option value="">Choose a track...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Buy-In Amount</label>
+                            <input type="number" id="buyin-input" class="form-control" placeholder="0" min="0" max="50000">
+                        </div>
+                        <div class="track-preview" id="track-preview">
+                            <!-- Track details will be shown here -->
+                        </div>
+                        <button class="create-race-btn" onclick="createRace()">
+                            <i class="fas fa-flag-checkered"></i>
+                            Create Race
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tracks Tab -->
+                <div class="tab-content" id="tracks-tab">
+                    <h2>Available Tracks</h2>
+                    <div class="category-filter">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="street">Street</button>
+                        <button class="filter-btn" data-category="highway">Highway</button>
+                        <button class="filter-btn" data-category="drift">Drift</button>
+                        <button class="filter-btn" data-category="offroad">Off-Road</button>
+                    </div>
+                    <div class="tracks-grid" id="tracks-grid">
+                        <!-- Tracks will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
